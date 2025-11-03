@@ -62,6 +62,36 @@
             color: #42b983;
             font-weight: bold;
         }
+        .presentation-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        .image-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .tech-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .image-side {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
         /* Styles pour l'impression PDF */
         @media print {
             .reveal .progress,
@@ -84,46 +114,32 @@
         <div class="slides">
             <!-- Slide 1: Titre -->
             <section>
+                <div class="image-container">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="tech-logo" style="filter: brightness(0) invert(1);">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="tech-logo">
+                </div>
                 <h1>Application QCM</h1>
                 <h2>Questionnaire à Choix Multiples</h2>
-                <p style="text-align: center; margin-top: 3rem; font-size: 1.2em;">
+                <p style="text-align: center; margin-top: 2rem; font-size: 1.2em;">
                     Application web interactive avec React & Node.js
                 </p>
             </section>
 
             <!-- Slide 2: Vue d'ensemble -->
             <section>
-                <h2>📋 Vue d'ensemble</h2>
-                <ul class="feature-list" style="font-size: 1.2em;">
-                    <li>Application web de quiz interactive</li>
-                    <li>3 questions de types différents</li>
-                    <li>Gestion du score en temps réel</li>
-                    <li>Interface utilisateur moderne et responsive</li>
-                    <li>Architecture client-serveur séparée</li>
-                </ul>
-            </section>
-
-            <!-- Slide 3: Types de questions -->
-            <section>
-                <h2>❓ Les 3 Questions</h2>
-                <div style="font-size: 1.1em;">
-                    <div style="margin-bottom: 1.5rem;">
-                        <h3 style="color: #42b983; text-align: left;">Question 1</h3>
-                        <p><strong>Type :</strong> QCM à choix multiples (HTML)</p>
-                        <p><strong>Sujet :</strong> Attribut HTML pour ouvrir un lien dans un nouvel onglet</p>
-                        <p><strong>Réponse correcte :</strong> <span class="highlight">b. target</span></p>
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <h3 style="color: #42b983; text-align: left;">Question 2</h3>
-                        <p><strong>Type :</strong> Question à réponse libre (JavaScript)</p>
-                        <p><strong>Sujet :</strong> Événement JS exécuté lors du clic</p>
-                        <p><strong>Réponse correcte :</strong> <span class="highlight">onclick ou click</span></p>
-                    </div>
+                <div class="image-side">
                     <div>
-                        <h3 style="color: #42b983; text-align: left;">Question 3</h3>
-                        <p><strong>Type :</strong> QCM avec échelle de notation</p>
-                        <p><strong>Sujet :</strong> Évaluation</p>
-                        <p><strong>Réponse correcte :</strong> <span class="highlight">10</span></p>
+                        <h2>📋 Vue d'ensemble</h2>
+                        <ul class="feature-list" style="font-size: 1.1em;">
+                            <li>Application web de quiz interactive</li>
+                            <li>3 questions de types différents</li>
+                            <li>Gestion du score en temps réel</li>
+                            <li>Interface utilisateur moderne et responsive</li>
+                            <li>Architecture client-serveur séparée</li>
+                        </ul>
+                    </div>
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=300&fit=crop" alt="Web Application" class="presentation-image" style="max-width: 100%;">
                     </div>
                 </div>
             </section>
@@ -131,6 +147,9 @@
             <!-- Slide 4: Architecture -->
             <section>
                 <h2>🏗️ Architecture</h2>
+                <div class="image-container" style="margin: 1rem 0;">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=200&fit=crop" alt="Architecture" class="presentation-image" style="max-width: 70%; height: auto;">
+                </div>
                 <div class="two-columns">
                     <div>
                         <h3 style="color: #42b983;">Backend</h3>
@@ -158,6 +177,12 @@
             <!-- Slide 5: Technologies -->
             <section>
                 <h2>🛠️ Technologies Utilisées</h2>
+                <div class="logo-container">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original-wordmark.svg" alt="React" class="tech-logo">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original-wordmark.svg" alt="Node.js" class="tech-logo">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg" alt="Express" class="tech-logo" style="filter: brightness(0) invert(1);">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="Vite" class="tech-logo">
+                </div>
                 <div style="margin-top: 2rem;">
                     <h3 style="text-align: left; color: #42b983;">Backend</h3>
                     <div>
@@ -260,7 +285,10 @@
                 </section>
                 <section>
                     <h2>🔄 Interactions</h2>
-                    <ul class="feature-list" style="font-size: 1.2em;">
+                    <div class="image-container">
+                        <img src="./front/src/assets/Atif not Found.jpg" alt="404 Page - Atif" class="presentation-image" style="max-width: 60%; height: auto; border: 3px solid #42b983;" onerror="this.style.display='none'">
+                    </div>
+                    <ul class="feature-list" style="font-size: 1.1em;">
                         <li>Vérification unique par question</li>
                         <li>Bouton "Question suivante" après vérification</li>
                         <li>Désactivation des champs après vérification</li>
@@ -338,7 +366,10 @@
             <!-- Slide 11: Conclusion -->
             <section>
                 <h2>✨ Conclusion</h2>
-                <div style="font-size: 1.2em; text-align: center; margin-top: 3rem;">
+                <div class="image-container" style="margin: 2rem 0;">
+                    <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f64?w=500&h=300&fit=crop" alt="Success" class="presentation-image" style="max-width: 60%;">
+                </div>
+                <div style="font-size: 1.2em; text-align: center; margin-top: 2rem;">
                     <p style="margin-bottom: 2rem;">
                         Application moderne et complète<br>
                         avec séparation claire frontend/backend
