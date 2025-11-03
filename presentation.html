@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation QCM - Application Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/black.css">
+    <style>
+        .reveal .slides section {
+            text-align: left;
+        }
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-align: center;
+            color: #42b983;
+        }
+        .reveal .progress {
+            color: #42b983;
+        }
+        .tech-badge {
+            display: inline-block;
+            background: #42b983;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.5rem;
+            font-size: 0.9em;
+        }
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .feature-list li::before {
+            content: "✓ ";
+            color: #42b983;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        .code-block {
+            background: #1e1e1e;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8em;
+        }
+        pre {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        pre code {
+            display: block;
+            color: #d4d4d4;
+            font-family: inherit;
+        }
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .highlight {
+            color: #42b983;
+            font-weight: bold;
+        }
+        /* Styles pour l'impression PDF */
+        @media print {
+            .reveal .progress,
+            .reveal .controls,
+            .reveal .slide-number {
+                display: none !important;
+            }
+            .reveal .slides section {
+                page-break-after: always;
+                page-break-inside: avoid;
+            }
+            .reveal .slides section:last-child {
+                page-break-after: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Titre -->
+            <section>
+                <h1>Application QCM</h1>
+                <h2>Questionnaire à Choix Multiples</h2>
+                <p style="text-align: center; margin-top: 3rem; font-size: 1.2em;">
+                    Application web interactive avec React & Node.js
+                </p>
+            </section>
+
+            <!-- Slide 2: Vue d'ensemble -->
+            <section>
+                <h2>📋 Vue d'ensemble</h2>
+                <ul class="feature-list" style="font-size: 1.2em;">
+                    <li>Application web de quiz interactive</li>
+                    <li>3 questions de types différents</li>
+                    <li>Gestion du score en temps réel</li>
+                    <li>Interface utilisateur moderne et responsive</li>
+                    <li>Architecture client-serveur séparée</li>
+                </ul>
+            </section>
+
+            <!-- Slide 3: Types de questions -->
+            <section>
+                <h2>❓ Les 3 Questions</h2>
+                <div style="font-size: 1.1em;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: #42b983; text-align: left;">Question 1</h3>
+                        <p><strong>Type :</strong> QCM à choix multiples (HTML)</p>
+                        <p><strong>Sujet :</strong> Attribut HTML pour ouvrir un lien dans un nouvel onglet</p>
+                        <p><strong>Réponse correcte :</strong> <span class="highlight">b. target</span></p>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: #42b983; text-align: left;">Question 2</h3>
+                        <p><strong>Type :</strong> Question à réponse libre (JavaScript)</p>
+                        <p><strong>Sujet :</strong> Événement JS exécuté lors du clic</p>
+                        <p><strong>Réponse correcte :</strong> <span class="highlight">onclick ou click</span></p>
+                    </div>
+                    <div>
+                        <h3 style="color: #42b983; text-align: left;">Question 3</h3>
+                        <p><strong>Type :</strong> QCM avec échelle de notation</p>
+                        <p><strong>Sujet :</strong> Évaluation</p>
+                        <p><strong>Réponse correcte :</strong> <span class="highlight">10</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Architecture -->
+            <section>
+                <h2>🏗️ Architecture</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3 style="color: #42b983;">Backend</h3>
+                        <ul class="feature-list">
+                            <li>Node.js + Express</li>
+                            <li>API REST</li>
+                            <li>Port : 3000</li>
+                            <li>Routes modulaires</li>
+                            <li>CORS configuré</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #42b983;">Frontend</h3>
+                        <ul class="feature-list">
+                            <li>React + Vite</li>
+                            <li>React Router DOM</li>
+                            <li>Port : 5173</li>
+                            <li>Composants réutilisables</li>
+                            <li>LocalStorage pour le score</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Technologies -->
+            <section>
+                <h2>🛠️ Technologies Utilisées</h2>
+                <div style="margin-top: 2rem;">
+                    <h3 style="text-align: left; color: #42b983;">Backend</h3>
+                    <div>
+                        <span class="tech-badge">Express</span>
+                        <span class="tech-badge">CORS</span>
+                        <span class="tech-badge">Nodemon</span>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3 style="text-align: left; color: #42b983;">Frontend</h3>
+                    <div>
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">React Router DOM</span>
+                        <span class="tech-badge">Vite</span>
+                        <span class="tech-badge">ESLint</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Structure du projet -->
+            <section>
+                <h2>📁 Structure du Projet</h2>
+                <pre style="background: #1e1e1e; padding: 1.5rem; border-radius: 8px; font-size: 0.75em; line-height: 1.6; overflow: auto; max-height: 70vh;"><code>qcm/
+├── back/                    # Backend Node.js/Express
+│   ├── index.js            # Point d'entrée du serveur
+│   ├── routes/
+│   │   ├── QCMStartRoute.js # Route pour démarrer le QCM
+│   │   └── QCMVerify.js     # Route pour vérifier les réponses
+│   └── package.json
+│
+└── front/                   # Frontend React/Vite
+    ├── src/
+    │   ├── App.jsx         # Composant principal avec routing
+    │   ├── components/
+    │   │   ├── QCM.jsx     # Composant Question 1
+    │   │   ├── QCM2.jsx    # Composant Question 2
+    │   │   ├── QCM3.jsx    # Composant Question 3
+    │   │   └── Page404.jsx # Page d'erreur 404
+    │   └── main.jsx        # Point d'entrée React
+    └── package.json</code></pre>
+            </section>
+
+            <!-- Slide 7: API Backend -->
+            <section>
+                <section>
+                    <h2>🔌 API Backend</h2>
+                    <h3>Endpoints disponibles</h3>
+                    <div style="font-size: 1.1em;">
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: #42b983;">GET /api/qcm/start</h4>
+                            <p>Démarre le QCM</p>
+                            <p><strong>Réponse :</strong> <code>{ message: 'QCM commencé' }</code></p>
+                        </div>
+                        <div>
+                            <h4 style="color: #42b983;">GET /api/qcm/verify/:id?reponse=&lt;réponse&gt;</h4>
+                            <p>Vérifie la réponse à une question</p>
+                            <p><strong>Paramètres :</strong> id (1-3), reponse (query param)</p>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>🔌 Réponses API</h2>
+                    <div style="font-size: 1.1em;">
+                        <div class="code-block">
+                            <strong>Succès :</strong><br>
+                            { message: 'Bonne réponse', score: 1 }<br><br>
+                            
+                            <strong>Échec :</strong><br>
+                            { message: 'Mauvaise réponse', score: 0 }<br><br>
+                            
+                            <strong>Erreur :</strong><br>
+                            { message: 'ID de question invalide', score: 0 }
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 8: Fonctionnalités Frontend -->
+            <section>
+                <section>
+                    <h2>🎯 Fonctionnalités Frontend</h2>
+                    <h3>Routing</h3>
+                    <ul class="feature-list" style="font-size: 1.1em;">
+                        <li><code>/</code> → Redirige vers <code>/question/1</code></li>
+                        <li><code>/question/1</code> → Première question (QCM HTML)</li>
+                        <li><code>/question/2</code> → Deuxième question (réponse libre JS)</li>
+                        <li><code>/question/3</code> → Troisième question (évaluation)</li>
+                        <li><code>/404</code> → Page d'erreur personnalisée</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>📊 Gestion du Score</h2>
+                    <ul class="feature-list" style="font-size: 1.2em;">
+                        <li>Sauvegarde dans le <code>localStorage</code></li>
+                        <li>Chaque bonne réponse = 1 point</li>
+                        <li>Score affiché à partir de la question 2</li>
+                        <li>Score maximum : 3/3</li>
+                        <li>Persistance après fermeture du navigateur</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>🔄 Interactions</h2>
+                    <ul class="feature-list" style="font-size: 1.2em;">
+                        <li>Vérification unique par question</li>
+                        <li>Bouton "Question suivante" après vérification</li>
+                        <li>Désactivation des champs après vérification</li>
+                        <li>Feedback visuel immédiat</li>
+                        <li>Messages d'erreur personnalisés</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Slide 9: Installation -->
+            <section>
+                <section>
+                    <h2>🚀 Installation</h2>
+                    <h3>Prérequis</h3>
+                    <ul class="feature-list" style="font-size: 1.2em;">
+                        <li>Node.js (version 18 ou supérieure)</li>
+                        <li>npm ou yarn</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>📦 Installation des dépendances</h2>
+                    <div class="code-block" style="font-size: 1em;">
+                        <strong>Backend :</strong><br>
+                        cd back<br>
+                        npm install<br><br>
+                        
+                        <strong>Frontend :</strong><br>
+                        cd front<br>
+                        npm install
+                    </div>
+                </section>
+                <section>
+                    <h2>▶️ Démarrage</h2>
+                    <div class="code-block" style="font-size: 1em;">
+                        <strong>Backend (Terminal 1) :</strong><br>
+                        cd back<br>
+                        npm run dev<br>
+                        → http://localhost:3000<br><br>
+                        
+                        <strong>Frontend (Terminal 2) :</strong><br>
+                        cd front<br>
+                        npm run dev<br>
+                        → http://localhost:5173
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 10: Points techniques -->
+            <section>
+                <h2>⚙️ Points Techniques</h2>
+                <div class="two-columns" style="font-size: 1em;">
+                    <div>
+                        <h3 style="color: #42b983;">Backend</h3>
+                        <ul class="feature-list">
+                            <li>Middleware CORS</li>
+                            <li>Routes Express modulaires</li>
+                            <li>Gestion des erreurs 400</li>
+                            <li>Validation des paramètres</li>
+                            <li>Nodemon pour le dev</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #42b983;">Frontend</h3>
+                        <ul class="feature-list">
+                            <li>React Hooks (useState, useEffect)</li>
+                            <li>React Router pour navigation</li>
+                            <li>Gestion d'état locale</li>
+                            <li>Appels API asynchrones</li>
+                            <li>Gestion des erreurs HTTP</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: Conclusion -->
+            <section>
+                <h2>✨ Conclusion</h2>
+                <div style="font-size: 1.2em; text-align: center; margin-top: 3rem;">
+                    <p style="margin-bottom: 2rem;">
+                        Application moderne et complète<br>
+                        avec séparation claire frontend/backend
+                    </p>
+                    <p style="color: #42b983; font-size: 1.5em;">
+                        Prête pour l'extension et la production
+                    </p>
+                </div>
+            </section>
+
+            <!-- Slide 12: Merci -->
+            <section>
+                <h1 style="color: #42b983;">Merci !</h1>
+                <p style="text-align: center; font-size: 1.5em; margin-top: 3rem;">
+                    Questions ?
+                </p>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: false,
+            transition: 'slide',
+            pdfSeparateFragments: false,
+            pdfMaxPagesPerSlide: 1
+        });
+
+        // Instructions pour l'export PDF
+        // Ajoutez ?print-pdf à l'URL puis utilisez Ctrl+P (ou Cmd+P sur Mac)
+        if (window.location.search.match(/print-pdf/gi)) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.type = 'text/css';
+            link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/print/pdf.css';
+            document.getElementsByTagName('head')[0].appendChild(link);
+        }
+    </script>
+</body>
+</html>
+
