@@ -25,6 +25,11 @@ function QCM2() {
 
         try {
             const response = await fetch(`http://localhost:3000/api/qcm/verify/2?reponse=${encodeURIComponent(reponse)}`);
+            
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+            
             const data = await response.json();
             
             setMessage(data.message);

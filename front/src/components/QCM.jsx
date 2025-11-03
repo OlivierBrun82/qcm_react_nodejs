@@ -1,13 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+
 
 function QCM() {
     const navigate = useNavigate();
     const [reponse, setReponse] = useState('');
-    const [setScore] = useState(0);
+    const [score, setScore] = useState(0);
     const [message, setMessage] = useState('');
     const [showNext, setShowNext] = useState(false);
     const [isVerified, setIsVerified] = useState(false);
+
+    // Réinitialiser le score au début du QCM
+    useEffect(() => {
+        localStorage.setItem('qcmScore', '0');
+        setScore(0);
+    }, []);
 
     const verifyReponse = async () => {
         if (!reponse) {
@@ -17,6 +24,11 @@ function QCM() {
 
         try {
             const response = await fetch(`http://localhost:3000/api/qcm/verify/1?reponse=${reponse}`);
+            
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+            
             const data = await response.json();
             
             setMessage(data.message);
